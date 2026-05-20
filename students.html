@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FaceTrack — Students</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="particles" id="particles"></div>
+
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.5">
+          <circle cx="10" cy="7" r="3.5"/>
+          <path d="M3 17 Q10 12 17 17"/>
+        </svg>
+      </div>
+      <span class="logo-text">FaceTrack<span class="logo-dot">.</span></span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="scan.html" class="nav-link">Scan</a>
+      <a href="records.html" class="nav-link">Records</a>
+      <a href="students.html" class="nav-link active">Students</a>
+    </nav>
+    <div class="header-right">
+      <div class="status-dot"></div>
+      <span class="status-text">System Online</span>
+    </div>
+  </header>
+
+  <main class="students-page" style="position:relative;z-index:1;">
+
+    <p class="hero-subtitle" style="margin-bottom:0.4rem;">Face Database</p>
+    <h1 class="page-title">Students</h1>
+    <p class="page-subtitle">Registered students with enrolled face data.</p>
+
+    <!-- Search + Add -->
+    <div style="display:flex;gap:1rem;margin-bottom:2rem;align-items:center;">
+      <input class="filter-input" type="text" id="studentSearch" placeholder="🔍  Search students..." oninput="filterStudents()" style="max-width:320px;"/>
+      <select class="filter-select" id="deptFilter" onchange="filterStudents()">
+        <option value="">All Departments</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="AI & ML">AI & ML</option>
+        <option value="Data Science">Data Science</option>
+      </select>
+      <button class="btn btn-primary" onclick="openModal()" style="margin-left:auto;padding:0.6rem 1.4rem;">
+        + Register Student
+      </button>
+    </div>
+
+    <!-- Students Grid -->
+    <div class="students-grid" id="studentsGrid">
+      <!-- Populated by JS -->
+    </div>
+
+  </main>
+
+  <!-- Register Modal -->
+  <div id="modal" style="
+    display:none;position:fixed;inset:0;z-index:999;
+    background:rgba(5,10,18,0.85);backdrop-filter:blur(10px);
+    align-items:center;justify-content:center;
+  ">
+    <div style="
+      background:var(--bg3);border:1px solid var(--border);border-radius:16px;
+      padding:2rem;width:90%;max-width:440px;position:relative;
+    ">
+      <button onclick="closeModal()" style="
+        position:absolute;top:1rem;right:1rem;
+        background:none;border:none;color:var(--text-3);cursor:pointer;font-size:1.2rem;
+      ">✕</button>
+
+      <h2 style="font-family:'Syne';font-size:1rem;font-weight:700;margin-bottom:0.3rem;color:#fff;">Register New Student</h2>
+      <p style="color:var(--text-3);font-size:0.85rem;margin-bottom:1.8rem;">Fill in details and capture face data for recognition.</p>
+
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div>
+          <label style="font-family:'Syne';font-size:0.7rem;letter-spacing:0.1em;color:var(--text-3);display:block;margin-bottom:6px;">FULL NAME</label>
+          <input id="regName" class="filter-input" style="width:100%;" placeholder="e.g. Arjun Sharma" />
+        </div>
+        <div>
+          <label style="font-family:'Syne';font-size:0.7rem;letter-spacing:0.1em;color:var(--text-3);display:block;margin-bottom:6px;">STUDENT ID</label>
+          <input id="regId" class="filter-input" style="width:100%;" placeholder="e.g. CS2320" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div>
+            <label style="font-family:'Syne';font-size:0.7rem;letter-spacing:0.1em;color:var(--text-3);display:block;margin-bottom:6px;">DEPARTMENT</label>
+            <select id="regDept" class="filter-select" style="width:100%;">
+              <option>Computer Science</option>
+              <option>AI & ML</option>
+              <option>Data Science</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-family:'Syne';font-size:0.7rem;letter-spacing:0.1em;color:var(--text-3);display:block;margin-bottom:6px;">YEAR</label>
+            <select id="regYear" class="filter-select" style="width:100%;">
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Face capture area -->
+        <div style="
+          border:1px dashed rgba(0,229,255,0.3);border-radius:10px;
+          padding:1.5rem;text-align:center;cursor:pointer;
+          transition:all 0.2s;" id="faceCapture"
+          onclick="simulateCapture()"
+        >
+          <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="var(--blue)" stroke-width="1.5" style="margin:0 auto 0.6rem;display:block;opacity:0.5;">
+            <rect x="2" y="10" width="44" height="34" rx="4"/>
+            <circle cx="24" cy="27" r="9"/>
+            <rect x="16" y="4" width="16" height="8" rx="2"/>
+          </svg>
+          <div id="captureLabel" style="font-family:'Syne';font-size:0.72rem;letter-spacing:0.1em;color:var(--text-3);">CLICK TO CAPTURE FACE</div>
+        </div>
+
+        <button class="btn btn-primary" onclick="registerStudent()" style="width:100%;justify-content:center;">
+          ✓ Register Student
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="students.js"></script>
+</body>
+</html>

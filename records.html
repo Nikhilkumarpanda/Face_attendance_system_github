@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FaceTrack — Records</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="particles" id="particles"></div>
+
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#fff" stroke-width="1.5">
+          <circle cx="10" cy="7" r="3.5"/>
+          <path d="M3 17 Q10 12 17 17"/>
+        </svg>
+      </div>
+      <span class="logo-text">FaceTrack<span class="logo-dot">.</span></span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Dashboard</a>
+      <a href="scan.html" class="nav-link">Scan</a>
+      <a href="records.html" class="nav-link active">Records</a>
+      <a href="students.html" class="nav-link">Students</a>
+    </nav>
+    <div class="header-right">
+      <div class="status-dot"></div>
+      <span class="status-text">System Online</span>
+    </div>
+  </header>
+
+  <main class="records-page" style="position:relative;z-index:1;">
+
+    <p class="hero-subtitle" style="margin-bottom:0.4rem;">Attendance Log</p>
+    <h1 class="page-title">Records</h1>
+    <p class="page-subtitle">View, filter, and export all attendance records.</p>
+
+    <!-- Summary mini-stats -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2rem;">
+      <div class="card" style="padding:1rem 1.2rem;text-align:center;">
+        <div style="font-family:'Syne';font-size:1.6rem;font-weight:900;color:var(--blue);">247</div>
+        <div style="font-size:0.82rem;color:var(--text-3);margin-top:2px;">Total Students</div>
+      </div>
+      <div class="card" style="padding:1rem 1.2rem;text-align:center;">
+        <div style="font-family:'Syne';font-size:1.6rem;font-weight:900;color:var(--green);">1,240</div>
+        <div style="font-size:0.82rem;color:var(--text-3);margin-top:2px;">Records This Week</div>
+      </div>
+      <div class="card" style="padding:1rem 1.2rem;text-align:center;">
+        <div style="font-family:'Syne';font-size:1.6rem;font-weight:900;color:var(--amber);">78.1%</div>
+        <div style="font-size:0.82rem;color:var(--text-3);margin-top:2px;">Avg Attendance</div>
+      </div>
+      <div class="card" style="padding:1rem 1.2rem;text-align:center;">
+        <div style="font-family:'Syne';font-size:1.6rem;font-weight:900;color:var(--purple);">5</div>
+        <div style="font-size:0.82rem;color:var(--text-3);margin-top:2px;">Classes Today</div>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <input class="filter-input" type="text" id="searchInput" placeholder="🔍  Search by name or ID..." oninput="filterRecords()"/>
+      <select class="filter-select" id="statusFilter" onchange="filterRecords()">
+        <option value="">All Status</option>
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+        <option value="late">Late</option>
+      </select>
+      <select class="filter-select" id="dateFilter" onchange="filterRecords()">
+        <option value="">All Dates</option>
+        <option value="today">Today</option>
+        <option value="week">This Week</option>
+      </select>
+      <button class="btn btn-primary" onclick="exportCSV()" style="padding:0.6rem 1.4rem;">
+        ↓ Export CSV
+      </button>
+    </div>
+
+    <!-- Table -->
+    <div class="records-table-wrap">
+      <table class="records-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>STUDENT</th>
+            <th>ID</th>
+            <th>DEPARTMENT</th>
+            <th>DATE</th>
+            <th>TIME</th>
+            <th>CONFIDENCE</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:1.2rem;">
+      <div style="color:var(--text-3);font-size:0.85rem;" id="pageInfo">Showing 1–10 of 48 records</div>
+      <div style="display:flex;gap:0.5rem;" id="pagination"></div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script src="records.js"></script>
+</body>
+</html>
